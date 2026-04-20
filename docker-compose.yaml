@@ -1,0 +1,16 @@
+services:
+  glpi-agent-proxy:
+    image: glpi/glpi-agent:latest
+    container_name: glpi-agent-proxy
+    restart: always
+    ports:
+      - "62354:62354"  # Default agent port
+    environment:
+      # Central GLPI server URL
+      - GLPI_AGENT_SERVER=https://yourglpi.domain.com
+      # Enable the proxy plugin
+      - GLPI_AGENT_PROXY_SERVER_PLUGIN=1
+      # Optional: Token for secure communication
+      - GLPI_AGENT_TAG=Proxy-Network-A
+    volumes:
+      - ./conf.d:/etc/glpi-agent/conf.d
